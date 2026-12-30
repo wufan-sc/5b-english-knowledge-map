@@ -600,17 +600,22 @@
     }
     td {
       border: none;
-      padding: 4px 0;
-      display: flex;
-      gap: 8px;
+      border-bottom: 1px dashed #edf2f7;
+      padding: 6px 0;
+      display: block;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
+    td:last-child { border-bottom: none; }
     td::before {
       content: attr(data-label);
+      display: block;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--accent-dark);
-      min-width: 84px;
-      flex-shrink: 0;
+      margin-bottom: 2px;
     }
+    code { overflow-wrap: anywhere; word-break: break-word; }
   }
 
   /* Print */
@@ -1047,7 +1052,7 @@ const NODES = {
     quizA: "读作 /red/（与红色 red 同音），虽然拼写和原形一样，但语境是过去时 yesterday morning。"
   },
   M7: {
-    id: "M7", title: "对划线提问“四步法”", short: "一定 · 二去 · 三变 · 四拼",
+    id: "M7", title: "对划线提问“四步法”", svgTitle: "对划线提问\n“四步法”", short: "一定 · 二去 · 三变 · 四拼",
     source: "video", priority: "trigger", time: "18:30–19:43, 25:19–25:56",
     what: "横跨 Be 句型与 V 句型的统一解题程序：一定（定疑问词）、二去（去掉划线部分）、三变（剩余改一般疑问句）、四拼（拼接大小写与问号）。",
     role: "彻底杜绝“漏去划线词”“语序倒装失败”“忘记首字母大写”等低级扣分。",
@@ -1065,7 +1070,7 @@ const NODES = {
     quizA: "I 变成 you 之后，与 you 搭配的过去式 be 动词必须同步由 was 变为 Were：Were you very busy last week?"
   },
   M9: {
-    id: "M9", title: "6大考场异常排雷回路", short: "助动词还原 / 复数变形 / 防三单误用",
+    id: "M9", title: "6大考场异常排雷回路", short: "助动词还原 / 复数变形\n防三单误用",
     source: "gap", priority: "now", time: "全片跨模块汇总",
     what: "将分散在 36 分钟各练习题中的 6 类真实高频失分坑收拢为交卷前的最后一道自动检查回路。",
     role: "帮助孩子在写完答案后主动“找茬”：查复数、查助动词还原、查三单误用、查 be 联动、查补 do、查 just now。",
@@ -1074,7 +1079,7 @@ const NODES = {
     quizA: "不对！必须填复数 sides。看到 both（两个都）且题目要求“用正确形式”，就要触发名词复数检查。"
   },
   M10: {
-    id: "M10", title: "下游考场 3 类题型验收", short: "选词填空10 + 单选10 + 句型转换4",
+    id: "M10", title: "下游考场 3 类题型验收", svgTitle: "下游考场\n3类题型验收", short: "选词10 + 单选10\n句型转换 4 题",
     source: "video", priority: "now", time: "08:59–13:06, 19:44–21:32, 28:17–31:18, 34:56–36:30",
     what: "原视频全部 24 道随堂实战题：词汇选词填空 2 组（10 题）、Be 句型单选（5 题）、V 句型单选（5 题）、综合句型转换（4 题）。",
     role: "检验整张知识地图是否真正打通的最终验收标准——能讲出每题的“红框线索/时间词/轨型/排除理由”才算真掌握。",
@@ -1434,8 +1439,9 @@ function renderMap() {
     }, g);
     idTxt.textContent = data.id;
 
-    // Title (wrap if narrow)
-    const titleLines = wrapText(data.title, pos.w < 175 ? 9 : 13);
+    // Title (wrap if narrow, honoring explicit newlines)
+    const titleSrc = data.svgTitle || data.title;
+    const titleLines = wrapText(titleSrc, pos.w < 175 ? 9 : 13);
     titleLines.forEach((line, idx) => {
       const tt = el("text", {
         x: pos.x + 11, y: pos.y + 46 + idx * 17,
@@ -1461,12 +1467,14 @@ function renderMap() {
 
 function wrapText(str, maxChars) {
   const out = [];
-  let cur = "";
-  for (const ch of str) {
-    cur += ch;
-    if (cur.length >= maxChars) { out.push(cur); cur = ""; }
+  for (const para of String(str).split("\n")) {
+    let cur = "";
+    for (const ch of para) {
+      cur += ch;
+      if (cur.length >= maxChars) { out.push(cur); cur = ""; }
+    }
+    if (cur) out.push(cur);
   }
-  if (cur) out.push(cur);
   return out;
 }
 
