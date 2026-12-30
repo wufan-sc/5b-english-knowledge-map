@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5B 秋季期末保温课 · 知识地图</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-soft: #f0f5f7;
+    --text: #1e293b;
+    --muted: #526071;
+    --border: #d8e1e8;
+    --accent: #0f6e6e;
+    --accent-dark: #0a5252;
+    --accent-tint: #e6f4f3;
+    --warn: #b45309;
+    --warn-bg: #fef7e6;
+    --warn-border: #eab308;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --focus-ring: #d97706;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 20px 64px;
+  }
+
+  /* Header / First Screen */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .hero-kicker {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-tint);
+    padding: 3px 10px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 4px 0 8px;
+    font-size: 26px;
+    line-height: 1.3;
+    color: #0f172a;
+  }
+  .scope-line {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 78ch;
+  }
+  .insight-bar {
+    background: var(--accent-tint);
+    border-left: 4px solid var(--accent);
+    padding: 11px 15px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    color: #0f3d3e;
+  }
+  .insight-bar strong { color: var(--accent-dark); }
+
+  /* Toolbar */
+  .map-workspace {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #fafcfd;
+  }
+  .view-tabs, .zoom-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn:hover { background: var(--surface-soft); border-color: #b7c6d1; }
+  .btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-tour {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+    font-weight: 600;
+  }
+  .btn-tour:hover { background: #fef3c7; }
+  .btn-tour.active {
+    background: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+
+  /* Legend */
+  .legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    padding: 9px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch-solid {
+    width: 18px; height: 12px; border-radius: 3px;
+    background: #ffffff; border: 2px solid var(--accent);
+    display: inline-block;
+  }
+  .swatch-dashed {
+    width: 18px; height: 12px; border-radius: 3px;
+    background: var(--warn-bg); border: 2px dashed var(--warn);
+    display: inline-block;
+  }
+  .swatch-selected {
+    width: 18px; height: 12px; border-radius: 3px;
+    background: #fff7ed; border: 2.5px solid var(--focus-ring);
+    display: inline-block;
+  }
+  .swatch-edge-main {
+    width: 22px; height: 0; border-top: 2.5px solid var(--accent);
+    display: inline-block;
+  }
+  .swatch-edge-fix {
+    width: 22px; height: 0; border-top: 2px dashed var(--danger);
+    display: inline-block;
+  }
+
+  /* Tour bar */
+  .tour-bar {
+    display: none;
+    background: #fffbeb;
+    border-bottom: 1px solid #fde68a;
+    padding: 12px 16px;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .tour-bar.open { display: flex; }
+  .tour-text { flex: 1; min-width: 240px; font-size: 14.5px; color: #451a03; }
+  .tour-step-badge {
+    display: inline-block;
+    background: #d97706;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 6px;
+  }
+  .tour-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  .branch-strip {
+    width: 100%;
+    padding-top: 8px;
+    margin-top: 4px;
+    border-top: 1px dashed #fcd34d;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 13.5px;
+  }
+
+  /* Main Diagram + Detail Split */
+  .map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+    min-height: 540px;
+  }
+  .canvas-wrap {
+    position: relative;
+    background: #fbfdfe;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+    touch-action: pan-x pan-y;
+  }
+  .svg-stage {
+    width: 100%;
+    height: 560px;
+    display: block;
+    cursor: grab;
+    user-select: none;
+  }
+  .svg-stage:active { cursor: grabbing; }
+  .svg-hint {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.9);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  /* SVG node & edge styles */
+  .node-g { cursor: pointer; transition: opacity 0.2s; }
+  .node-g .node-box { transition: filter 0.15s, stroke-width 0.15s; }
+  .node-g:hover .node-box { filter: drop-shadow(0 3px 8px rgba(15, 110, 110, 0.18)); }
+  .node-g.dimmed { opacity: 0.26; }
+  .node-g.selected .node-box {
+    stroke: var(--focus-ring) !important;
+    stroke-width: 3.2 !important;
+    filter: drop-shadow(0 4px 10px rgba(217, 119, 6, 0.28));
+  }
+  .node-g.neighbor .node-box { stroke-width: 2.5; }
+  .edge-g { transition: opacity 0.2s; }
+  .edge-g.dimmed { opacity: 0.16; }
+  .edge-g.active path { stroke-width: 3 !important; }
+
+  /* Detail Panel */
+  .detail-panel {
+    padding: 18px 20px;
+    overflow-y: auto;
+    max-height: 560px;
+    background: #ffffff;
+  }
+  .detail-empty { color: var(--muted); font-size: 14.5px; }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .badge-source { background: var(--accent-tint); color: var(--accent-dark); border: 1px solid #99d5d2; }
+  .badge-gap { background: var(--warn-bg); color: var(--warn); border: 1px dashed var(--warn); }
+  .badge-now { background: #e0f2fe; color: #075985; }
+  .badge-trigger { background: #f3e8ff; color: #6b21a8; }
+  .badge-later { background: #f1f5f9; color: #475569; }
+  .badge-time { background: #f8fafc; color: #475569; border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .detail-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    line-height: 1.35;
+    color: #0f172a;
+  }
+  .detail-section-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    margin: 14px 0 5px;
+    text-transform: uppercase;
+  }
+  .detail-p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.7; }
+  .formula-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 14px;
+    margin: 6px 0 10px;
+  }
+  .formula-box code, p code, li code, td code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #eef4f7;
+    color: #0f4c5c;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+  .quiz-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .quiz-answer {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    color: #0f5132;
+  }
+  .quiz-answer.show { display: block; }
+  .link-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 12.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
+
+  /* Mobile node list fallback for 375px */
+  .mobile-node-nav {
+    display: none;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  .mobile-node-nav summary {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent-dark);
+    cursor: pointer;
+  }
+  .mobile-node-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  /* Content Cards below map */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #0f172a;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .progress-bar {
+    width: 140px;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s;
+  }
+
+  /* Checklist items */
+  .check-group { margin-bottom: 18px; }
+  .check-group-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .check-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .check-item.done {
+    background: #f4fbf9;
+    border-color: #99d5d2;
+  }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .check-row input[type="checkbox"] {
+    margin-top: 5px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .check-body { flex: 1; min-width: 0; }
+  .check-title {
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .check-desc {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .verify-line {
+    font-size: 14px;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #334155;
+    margin-top: 6px;
+  }
+  details.mini-quiz {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  details.mini-quiz summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+    user-select: none;
+  }
+  details.mini-quiz .ans-body {
+    margin-top: 6px;
+    padding: 8px 10px;
+    background: var(--accent-tint);
+    border-radius: 6px;
+    color: #0f3d3e;
+  }
+
+  /* Vocabulary explorer */
+  .vocab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .vocab-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    background: #ffffff;
+  }
+  .vocab-card.star5 { border-left: 3px solid var(--accent); }
+  .vocab-card.star3 { border-left: 3px solid #94a3b8; }
+  .vocab-word { font-size: 16px; font-weight: 700; color: #0f172a; }
+  .vocab-ipa { font-size: 13px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .vocab-cn { font-size: 14.5px; color: #334155; margin-top: 3px; }
+  .vocab-grid.hide-cn .vocab-cn {
+    color: transparent;
+    background: #e2e8f0;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .vocab-grid.hide-cn .vocab-card:hover .vocab-cn,
+  .vocab-grid.hide-cn .vocab-card.revealed .vocab-cn {
+    color: #334155;
+    background: transparent;
+  }
+
+  /* Responsive Tables */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-soft);
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fbfdfe; }
+
+  .irregular-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .irr-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .irr-item.trap {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+  }
+
+  /* Narrow screen (375px) */
+  @media (max-width: 860px) {
+    .container { padding: 12px 12px 48px; }
+    .hero { padding: 16px; }
+    h1 { font-size: 21px; }
+    .map-grid { grid-template-columns: 1fr; }
+    .canvas-wrap { border-right: none; border-bottom: 1px solid var(--border); }
+    .svg-stage { height: 390px; }
+    .detail-panel { max-height: none; }
+    .mobile-node-nav { display: block; }
+    .section-card { padding: 16px 14px; }
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    tr {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background: #fff !important;
+    }
+    td {
+      border: none;
+      padding: 4px 0;
+      display: flex;
+      gap: 8px;
+    }
+    td::before {
+      content: attr(data-label);
+      font-weight: 700;
+      color: var(--accent-dark);
+      min-width: 84px;
+      flex-shrink: 0;
+    }
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; font-size: 13px; }
+    .toolbar, .tour-bar, .zoom-controls, .svg-hint, .vocab-controls, .mobile-node-nav { display: none !important; }
+    .map-grid { grid-template-columns: 1fr; }
+    .canvas-wrap { border: none; }
+    .svg-stage { height: 420px; }
+    .detail-panel { max-height: none; border-top: 1px solid #ccc; }
+    .quiz-answer, details.mini-quiz .ans-body { display: block !important; }
+    .section-card, .hero, .map-workspace { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- FIRST SCREEN HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="hero-kicker">乐学多元探索五级（5B）· 秋季期末复习知识地图</span>
+      <span class="hero-meta">来源视频：《5B秋季 期末保温课.mp4》（36:37）｜离线可用</span>
+    </div>
+    <h1>5B 英语期末保温课 · 全景知识与解题决策地图</h1>
+    <p class="scope-line">
+      <strong>本次范围、视角与终点：</strong>面向 5B 学生与家长，以<strong>“期末卷面做对题、零低级失误”</strong>为终点，将 36 分钟复习课的 71 个读本词汇与一般过去时/一般现在时语法，串联成可一步步追踪的二维决策地图。
+    </p>
+    <div class="insight-bar">
+      <strong>一句话看懂跨模块联系：</strong>期末语法丢分几乎都断在连环决策上——先看<strong>时间标志词</strong>定时态，再判<strong>有无 be 动词</strong>分流双轨，最后严守<strong>“助动词后动词还原 + 人称与 be 联动 + 动作提问补 do”</strong>三条防坑红线。
+    </div>
+  </header>
+
+  <!-- INTERACTIVE 2D MAP WORKSPACE -->
+  <section class="map-workspace" aria-label="交互式二维知识地图">
+    <div class="toolbar">
+      <div class="view-tabs" role="tablist">
+        <button class="btn active" id="tab-arch" role="tab" aria-selected="true" onclick="switchView('arch')">视图 1：课程全景结构与依赖图</button>
+        <button class="btn" id="tab-flow" role="tab" aria-selected="false" onclick="switchView('flow')">视图 2：考场做题决策与排雷流程图</button>
+        <button class="btn btn-tour" id="btn-tour-toggle" onclick="toggleTour()">▶ 最短实战导览（5步走通压轴题）</button>
+      </div>
+      <div class="zoom-controls">
+        <button class="btn" onclick="zoomBy(1.18)" title="放大">＋ 放大</button>
+        <button class="btn" onclick="zoomBy(0.84)" title="缩小">－ 缩小</button>
+        <button class="btn" onclick="resetView()" title="复位全局">⟲ 复位全局</button>
+      </div>
+    </div>
+
+    <div class="legend-strip">
+      <span class="legend-item"><span class="swatch-solid"></span><strong>【视频原讲】</strong>实线框（原课重点）</span>
+      <span class="legend-item"><span class="swatch-dashed"></span><strong>【补漏提醒】</strong>虚线框（跨层易漏/防坑）</span>
+      <span class="legend-item"><span class="swatch-selected"></span>当前选中 / 导览高亮</span>
+      <span class="legend-item"><span class="swatch-edge-main"></span>主干逻辑 / 依赖流向</span>
+      <span class="legend-item"><span class="swatch-edge-fix"></span>异常排雷 / 纠错回路</span>
+    </div>
+
+    <!-- GUIDED TOUR BAR -->
+    <div class="tour-bar" id="tour-bar">
+      <div class="tour-text" id="tour-text"></div>
+      <div class="tour-nav">
+        <button class="btn" onclick="tourStep(-1)">← 上一步</button>
+        <button class="btn active" onclick="tourStep(1)">下一步 →</button>
+        <button class="btn" onclick="closeTour()">退出导览</button>
+      </div>
+      <div class="branch-strip">
+        <strong>条件分叉实验（改一个条件，看路径切换）：</strong>
+        <button class="btn" id="br-base" onclick="applyBranch('base')">原题：Last weekend, she got up...</button>
+        <button class="btn" id="br-present" onclick="applyBranch('present')">改时间词：Every weekend → 切一般现在时</button>
+        <button class="btn" id="br-be" onclick="applyBranch('be')">改句型：I was very busy → 切Be轨+人称联动</button>
+        <button class="btn" id="br-what" onclick="applyBranch('what')">改划线目标：stayed at home → 触发补do铁律</button>
+      </div>
+    </div>
+
+    <!-- MOBILE QUICK NODE PICKER -->
+    <details class="mobile-node-nav">
+      <summary>点击此处快速切换任意知识节点（共 10 个核心节点）</summary>
+      <div class="mobile-node-chips" id="mobile-chips"></div>
+    </details>
+
+    <div class="map-grid">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <svg class="svg-stage" id="map-svg" viewBox="0 0 1220 620" role="img" aria-label="5B 英语期末复习二维关系图">
+          <defs>
+            <marker id="arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f6e6e"></path>
+            </marker>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"></path>
+            </marker>
+            <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"></path>
+            </marker>
+            <marker id="arrow-focus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"></path>
+            </marker>
+          </defs>
+          <g id="viewport"></g>
+        </svg>
+        <div class="svg-hint">点击节点看详情与自测题 · 滚轮/按钮可缩放 · 拖动画布移动</div>
+      </div>
+
+      <aside class="detail-panel" id="detail-panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- SECTION 1: INTERACTIVE CHECKLIST -->
+  <section class="section-card" id="checklist-section">
+    <div class="section-head">
+      <h2>一、期末复习验收清单（可勾选 · 含自测辨别题）</h2>
+      <div class="progress-wrap">
+        <span id="progress-label">已完成 0 / 8 项</span>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-title">
+        <span>阶段 A · 现在必掌握（卷面基础盘与核心语法主干）</span>
+        <span class="badge badge-now">现在必掌握</span>
+      </div>
+
+      <div class="check-item" data-check="c1">
+        <div class="check-row">
+          <input type="checkbox" id="c1" onchange="updateProgress()" />
+          <div class="check-body">
+            <div class="check-title">1. 五星四会词 41 个（听、说、读、写）与跨读本熟词生义 <span class="badge badge-time">00:31–08:58</span></div>
+            <p class="check-desc">覆盖 5 本读本全部五星词，特别注意 <code>notice</code>（读本三：指示牌；读本五：通知）、<code>cross</code>（adj. 生气的）、<code>secret</code>（adj./n.）与生词 <code>prize</code>（奖品）。</p>
+            <div class="verify-line"><strong>验收动作：</strong>拿下方词汇卡片开启“遮盖中文”自测，41 个五星词拼写与中文零错即过关。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-item" data-check="c2">
+        <div class="check-row">
+          <input type="checkbox" id="c2" onchange="updateProgress()" />
+          <div class="check-body">
+            <div class="check-title">2. 五大类一般过去时时间标志词（一眼识别时态） <span class="badge badge-time">13:07–14:51</span></div>
+            <p class="check-desc"><code>last_</code> 类、<code>...ago</code> 类、<code>yesterday</code> 类（含 <code>the day before yesterday</code>）、<code>this morning</code>、其他类（<code>just now</code>、<code>in + 过去年份</code>、<code>at the age of 4</code>）。</p>
+            <div class="verify-line"><strong>验收动作：</strong>能把 <code>just now</code>（刚才→过去时）与 <code>now</code>（现在→现在进行时）准确分开。</div>
+            <details class="mini-quiz">
+              <summary>自测辨别：句末出现 <code>just now</code> 应该选 <code>is</code> 还是 <code>was</code>？</summary>
+              <div class="ans-body"><strong>答案：选 <code>was</code>。</strong>依据：<code>just now</code> 意为“刚才”，属于一般过去时时间标志词；不要只看见 <code>now</code> 就误判为现在时。</div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-item" data-check="c3">
+        <div class="check-row">
+          <input type="checkbox" id="c3" onchange="updateProgress()" />
+          <div class="check-body">
+            <div class="check-title">3. Be 句型过去式主语搭配与两句口诀 <span class="badge badge-time">14:51–18:30</span></div>
+            <p class="check-desc">单数 + <code>was</code>（<code>am/is → was</code>）；复数及 <code>you</code> + <code>were</code>（<code>are → were</code>）。口诀：<strong>肯变否，be 加 not；肯变疑，be 前提</strong>（句首 <code>Was/Were</code> 大写）。</p>
+            <details class="mini-quiz">
+              <summary>自测辨别：<code>Were you sick last week? — No, I ______.</code> 填 <code>weren't</code> 还是 <code>wasn't</code>？</summary>
+              <div class="ans-body"><strong>答案：填 <code>wasn't</code>。</strong>依据：答句主语变成了 <code>I</code>（<code>am not</code> 的过去式是 <code>wasn't</code>），切忌照抄问句里的 <code>were</code>！</div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-item" data-check="c4">
+        <div class="check-row">
+          <input type="checkbox" id="c4" onchange="updateProgress()" />
+          <div class="check-body">
+            <div class="check-title">4. V 句型（实义动词）助动词铁律：无 be 请求助，动词请还原 <span class="badge badge-time">21:33–24:25</span></div>
+            <p class="check-desc">否定句用 <code>S + didn't + V原形 + O</code>；一般疑问句用 <code>Did + S + V原形 + 其他?</code>。助动词（<code>do/does/did/don't/doesn't/didn't</code>）一出现，实义动词必须还原为原形！</p>
+            <details class="mini-quiz">
+              <summary>自测辨别：<code>Did you watched TV last night?</code> 错在哪里？</summary>
+              <div class="ans-body"><strong>答案：<code>watched</code> 必须改为原形 <code>watch</code>。</strong>依据：选项里只要看到 <code>Did/Do + 动词过去式</code>，不看题干就能直接排除（视频 29:05 讲的“选项自身语法排错法”）。</div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-item" data-check="c5">
+        <div class="check-row">
+          <input type="checkbox" id="c5" onchange="updateProgress()" />
+          <div class="check-body">
+            <div class="check-title">5. 一般现在时 vs 一般过去时总辨析 & 三单适用边界 <span class="badge badge-time">31:18–34:56</span></div>
+            <p class="check-desc">第三人称单数四大类（<code>he/she/it</code>；单个人名/地名/称呼如 <code>Alex/成都/Mom</code>；单个物品如 <code>a cat/a dog/a bird</code>；不可数名词如 <code>the water</code>）<strong>只在一般现在时让动词变三单</strong>，一般过去时绝不用动词三单！</p>
+            <details class="mini-quiz">
+              <summary>自测辨别：<code>My aunt ______ me a bike for my last birthday.</code> 为什么不能选 <code>sends</code>？</summary>
+              <div class="ans-body"><strong>答案：必须选 <code>sent</code>。</strong>依据：<code>last birthday</code> 是过去时间，动词三单 <code>sends</code> 只用于一般现在时，一般过去时全部人称统一用过去式。</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-title">
+        <span>阶段 B · 遇题触发（特定题型启动的精准步骤）</span>
+        <span class="badge badge-trigger">遇题触发</span>
+      </div>
+
+      <div class="check-item" data-check="c6">
+        <div class="check-row">
+          <input type="checkbox" id="c6" onchange="updateProgress()" />
+          <div class="check-body">
+            <div class="check-title">6. 对划线部分提问“四步法” + 补 <code>do</code> 与人称联动 <span class="badge badge-time">18:30–19:43, 23:44–25:56</span></div>
+            <p class="check-desc"><strong>一定</strong>（定疑问词 <code>What/Where/When/Who/How/Why</code>）→ <strong>二去</strong>（去掉划线部分）→ <strong>三变</strong>（剩余部分变一般疑问句，Be 提前 / V 借 <code>did</code> 且动词还原）→ <strong>四拼</strong>（首字母大写+问号）。对动作提问须补 <code>do</code>；<code>I/we→you</code>、<code>my/our→your</code>、<code>I was→Were you</code>。</p>
+            <details class="mini-quiz">
+              <summary>自测辨别：对 <code>I stayed at home yesterday.</code> 的 <code>stayed at home</code> 提问怎么写？</summary>
+              <div class="ans-body"><strong>答案：<code>What did you do yesterday?</code></strong> 依据：① <code>stayed at home</code> 是动作→定 <code>What</code>；② <code>I</code> 变 <code>you</code>；③ 原动词被删去，必须补留动词原形 <code>do</code>！</div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-item" data-check="c7">
+        <div class="check-row">
+          <input type="checkbox" id="c7" onchange="updateProgress()" />
+          <div class="check-body">
+            <div class="check-title">7. 选词填空“用正确形式”防坑检查 <span class="badge badge-time">08:59–13:06</span></div>
+            <p class="check-desc">先圈语境关键词（红框词：<code>felt</code> / <code>a herd of</code> / <code>Don't tell others</code> / <code>both</code> / <code>help me</code>），再查词形是否要变复数（<code>cub→cubs</code>、<code>side→sides</code>）或原形（<code>help sb. do</code> / <code>Don't do</code>）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-title">
+        <span>阶段 C · 考前巩固（三星词 + 动词变形规则与 23 个不规则动词）</span>
+        <span class="badge badge-later">考前巩固</span>
+      </div>
+
+      <div class="check-item" data-check="c8">
+        <div class="check-row">
+          <input type="checkbox" id="c8" onchange="updateProgress()" />
+          <div class="check-body">
+            <div class="check-title">8. 规则动词“直去双变”+ 23 个不规则动词与特殊发音 <span class="badge badge-time">25:56–28:16</span></div>
+            <p class="check-desc">规则变化：直（<code>walked/played</code>）、去（<code>danced/smiled</code>）、双（<code>stopped/hopped/slipped</code>）、变（<code>studied/cried</code>）。不规则陷阱：<code>cut→cut</code>、<code>put→put</code> 不变；<code>read→read</code> 过去式读 <code>/red/</code>。</p>
+            <div class="verify-line"><strong>验收动作：</strong>遮住右侧过去式，把下方 23 个不规则动词 + 6 个课堂拓展不规则动词（<code>wake/feel/catch/send/drive/sleep</code>）一次默对。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE VOCABULARY EXPLORER (ALL 71 WORDS) -->
+  <section class="section-card" id="vocab-section">
+    <div class="section-head">
+      <h2>二、5 本读本全量词汇卡片（71 词 · 可筛选与遮盖自测）</h2>
+      <span class="hero-meta">视频时段：00:31 – 08:58（41 五星四会词 + 30 三星认知词）</span>
+    </div>
+    <div class="vocab-controls">
+      <button class="btn active" onclick="filterVocab('all', this)">全部读本 (71)</button>
+      <button class="btn" onclick="filterVocab('r1', this)">1. Lions and Buffaloes (15)</button>
+      <button class="btn" onclick="filterVocab('r2', this)">2. More Spaghetti! (14)</button>
+      <button class="btn" onclick="filterVocab('r3', this)">3. The Secret Cave (15)</button>
+      <button class="btn" onclick="filterVocab('r4', this)">4. The Work Helicopter (13)</button>
+      <button class="btn" onclick="filterVocab('r5', this)">5. Jordan at the Big Game (14)</button>
+      <button class="btn" id="btn-star-only" onclick="toggleStarOnly()">只看五星四会词</button>
+      <button class="btn btn-tour" id="btn-hide-cn" onclick="toggleHideCn()">遮盖中文自测</button>
+    </div>
+    <div class="vocab-grid" id="vocab-grid"></div>
+  </section>
+
+  <!-- SECTION 3: GRAMMAR COMPARISON, IRREGULAR VERBS & ERROR TRAPS -->
+  <section class="section-card">
+    <div class="section-head">
+      <h2>三、一般现在时 vs 一般过去时总对比 &amp; 6 大高频异常排雷</h2>
+      <span class="hero-meta">视频时段：25:56 – 36:30</span>
+    </div>
+    <div class="table-wrap" style="margin-bottom:20px;">
+      <table>
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>一般现在时</th>
+            <th>一般过去时</th>
+            <th>考场防坑红线</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="对比维度"><strong>Be 句型动词</strong></td>
+            <td data-label="一般现在时"><code>am / is / are</code><br>例：<code>He is a rabbit.</code></td>
+            <td data-label="一般过去时"><code>was</code>（单数）/ <code>were</code>（复数及 <code>you</code>）<br>例：<code>He was happy.</code></td>
+            <td data-label="考场防坑红线">肯变否 <code>be+not</code>；肯变疑 <code>be</code> 提前；注意 <code>I was → Were you</code> 联动</td>
+          </tr>
+          <tr>
+            <td data-label="对比维度"><strong>V 句型肯定句</strong></td>
+            <td data-label="一般现在时">动词原形 / <strong>三单 (<code>s/es</code>)</strong><br>例：<code>He likes cats.</code></td>
+            <td data-label="一般过去时"><strong>动词过去式</strong>（不分三单）<br>例：<code>He went to school.</code></td>
+            <td data-label="考场防坑红线">一般过去时绝不加三单 <code>-s</code>；<code>read</code> 过去式读 <code>/red/</code></td>
+          </tr>
+          <tr>
+            <td data-label="对比维度"><strong>V 句型否/疑问</strong></td>
+            <td data-label="一般现在时">求助 <code>don't/doesn't</code>、<code>Do/Does</code><br>例：<code>Does he like cats?</code></td>
+            <td data-label="一般过去时">求助 <code>didn't</code>、<code>Did</code><br>例：<code>Did he go to school?</code></td>
+            <td data-label="考场防坑红线"><strong>助动词一出现，动词必须还原为原形！</strong></td>
+          </tr>
+          <tr>
+            <td data-label="对比维度"><strong>特殊疑问句</strong></td>
+            <td data-label="一般现在时"><code>What is he?</code> / <code>What does he like?</code></td>
+            <td data-label="一般过去时"><code>How was he?</code> / <code>What did he do?</code></td>
+            <td data-label="考场防坑红线">对动作划线提问时，问句必须补留原形 <code>do</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:18px 0 8px;font-size:17px;color:#0f172a;">课堂高频不规则动词表（23 个表内词 + 6 个课堂例题拓展词）</h3>
+    <p style="margin:0 0 8px;font-size:14px;color:var(--muted);">黄色边框为老师领读特别强调的高频陷阱词（原形不变或同形异音）：</p>
+    <div class="irregular-grid" id="irregular-grid"></div>
+
+    <h3 style="margin:22px 0 10px;font-size:17px;color:#991b1b;">考场 6 大异常排雷回路【补漏提醒】</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>常见错误写法</th>
+            <th>异常触发信号</th>
+            <th>回到哪一步修正</th>
+            <th>正确写法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="常见错误"><code>Did you watched TV?</code></td>
+            <td data-label="触发信号">助动词 <code>Did/didn't</code> 后接了变形动词</td>
+            <td data-label="修正位置">V 句型铁律：动词请还原</td>
+            <td data-label="正确写法"><code>Did you watch TV?</code></td>
+          </tr>
+          <tr>
+            <td data-label="常见错误"><code>My aunt sends... last birthday.</code></td>
+            <td data-label="触发信号">有过去时间词却因单数主语用了三单</td>
+            <td data-label="修正位置">时间标志词 + 三单仅限现在时</td>
+            <td data-label="正确写法"><code>My aunt sent... last birthday.</code></td>
+          </tr>
+          <tr>
+            <td data-label="常见错误"><code>Was you busy?</code> / <code>No, I weren't.</code></td>
+            <td data-label="触发信号"><code>I</code> 与 <code>you</code> 互换后未联动改 <code>be</code></td>
+            <td data-label="修正位置">Be 主语搭配 + 人称联动检查</td>
+            <td data-label="正确写法"><code>Were you busy?</code> / <code>No, I wasn't.</code></td>
+          </tr>
+          <tr>
+            <td data-label="常见错误"><code>What did you yesterday?</code></td>
+            <td data-label="触发信号">对动作短语划线提问，删掉原动词后漏 <code>do</code></td>
+            <td data-label="修正位置">V 句型特殊疑问句补 <code>do</code> 规则</td>
+            <td data-label="正确写法"><code>What did you do yesterday?</code></td>
+          </tr>
+          <tr>
+            <td data-label="常见错误"><code>both side</code> / <code>the little cub</code></td>
+            <td data-label="触发信号">选词填空题干提示“用正确形式”+ 复数语境</td>
+            <td data-label="修正位置">词汇选词填空单复数复核</td>
+            <td data-label="正确写法"><code>both sides</code> / <code>the little cubs</code></td>
+          </tr>
+          <tr>
+            <td data-label="常见错误">把 <code>just now</code> 当 <code>now</code> 用现在进行时</td>
+            <td data-label="触发信号">句末出现 <code>just now</code>（刚才）</td>
+            <td data-label="修正位置">其他类过去时间标志词</td>
+            <td data-label="正确写法">用一般过去时（<code>was/were</code> 或 <code>V-ed</code>）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: EVIDENCE, ERRATA & BOUNDARIES -->
+  <section class="section-card">
+    <div class="section-head">
+      <h2>四、依据来源、原视频 PPT 勘误与知识边界说明</h2>
+      <span class="hero-meta">事实 · 勘误 · 教学简化边界</span>
+    </div>
+    <ul style="margin:0;padding-left:20px;font-size:14.5px;color:#334155;">
+      <li><strong>核心来源</strong>：新东方教育科技集团《5B秋季 期末保温课.mp4》（乐学多元探索五级B班秋季 Week16，时长 <code>36:37</code>），各节点已标注原视频精确时段，与配套交付物《完整教学文案.docx》及《知识地图.md》完全一致。</li>
+      <li><strong>原视频 PPT 客观勘误（5 处）</strong>：① 选词填空组 1 第 1 题 <code>buffalloes</code> 标准拼写为 <code>buffaloes</code>（<code>08:59</code>）；② 公式页“V原型”规范汉字为“V原形”（<code>22:46</code>）；③ <code>Did you drink milk yesterday?</code> 处老师口播轻微口误读作 <code>Do</code>，屏幕为正确的 <code>Did</code>（<code>23:13</code>）；④ 不规则动词表 24 格中 <code>buy→bought</code> 重复 1 次，实为 23 个词（<code>26:50</code>）；⑤ V 句型转化页 <code>don'doesn't</code> 漏字，应为 <code>don't / doesn't</code>（<code>34:09</code>）。</li>
+      <li><strong>教学简化与范围边界</strong>：本知识地图严格聚焦小学 5B 阶段<strong>一般现在时与一般过去时</strong>的对比、Be/V 句型转换及 5 本读本词汇运用；不展开一般将来时、现在进行时或过去进行时的完整句型体系（仅在单选干扰项与 <code>just now</code> vs <code>now</code> 处标出识别边界）。</li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+// =========================================================================
+// UNIFIED CONCEPT MODEL (SHARED IDS ACROSS BOTH 2D VIEWS & TOUR)
+// =========================================================================
+const NODES = {
+  M1: {
+    id: "M1", title: "读本词汇库 (5本71词)", short: "41五星四会 + 30三星理解",
+    source: "video", priority: "now", time: "00:31–08:58",
+    what: "下半学期 5 本分级读本的核心词表：Lions and Buffaloes、More Spaghetti!、The Secret Cave、The Work Helicopter、Jordan at the Big Game。",
+    role: "为阅读理解、选词填空及句子主语/动词语义判断提供基础素材；注意跨读本一词多义（notice、cross）与词性变化（secret）。",
+    formula: "五星词（41个）= 听、说、读、写四会\n三星词（30个）= 见词知意\n拓展生词：prize（奖品）、a blind man（盲人男士）",
+    quizQ: "同一个词 notice 在读本三《The Secret Cave》和读本五《Jordan at the Big Game》中分别是什么意思？",
+    quizA: "读本三为“指示牌”（三星词），读本五为“通知”（五星词）。做题需结合语境判断。"
+  },
+  M2: {
+    id: "M2", title: "时间标志词探测器", short: "5大类过去时间信号",
+    source: "video", priority: "now", time: "13:07–14:51",
+    what: "判断句子是否使用一般过去时的“第一道闸门”，涵盖 last_、...ago、yesterday、this morning 及其他类（just now / in+过去年份 / at the age of）。",
+    role: "做语法选择题或句型转换题时，先扫句尾/句首时间词，锁定一般过去时还是一般现在时，防止误用动词三单或将来时。",
+    formula: "1. last night/week/weekend/month/year/century\n2. ...ago (a few minutes / two weeks / four hours / three years ago)\n3. yesterday (morning/afternoon/evening), the day before yesterday\n4. this morning\n5. just now / in 2010 / at the age of 4",
+    quizQ: "为什么 just now 不能用现在进行时，而要用一般过去时？",
+    quizA: "just now 意思是“刚才”，动作已经发生并结束在过去，与表示“此刻正在”的 now 不同。"
+  },
+  M3: {
+    id: "M3", title: "三单主语识别器", short: "4大类 · 仅限一般现在时",
+    source: "video", priority: "now", time: "31:18–32:39",
+    what: "识别第三人称单数主语的四条标准：he/she/it、单个人名/地名/称呼、单个物品、不可数名词。",
+    role: "明确“适用边界”：三单只决定一般现在时的动词加 s/es 与助动词 does；一旦进入一般过去时 V 句型，三单规则不再触发！",
+    formula: "① 人称代词：she / he / it\n② 单个人名/地名/称呼：Alex / 成都 / Mom\n③ 单个物品：a cat / a dog / a bird\n④ 不可数名词：the water",
+    quizQ: "My aunt ______ me a bike for my last birthday. 主语 My aunt 是三单，为什么不选 sends？",
+    quizA: "因为时间词 last birthday 触发了一般过去时，动词三单只出现在一般现在时，过去时应选过去式 sent。"
+  },
+  M4: {
+    id: "M4", title: "轨A：Be 句型系统", short: "was/were · 加not · be前提",
+    source: "video", priority: "now", time: "14:51–21:32",
+    what: "含有 be 动词（现在 am/is/are → 过去 was/were）的句子体系。单数主语配 was，复数主语及 you 配 were。",
+    role: "与 V 句型严格分流：有 be 动词时绝对不借用 do/does/did，变否定直接加 not，变疑问直接把 be 提前。",
+    formula: "肯定：S + was/were + 其他.\n否定：S + wasn't/weren't + 其他.（肯变否，be加not）\n一般疑问：Was/Were + S + 其他?（肯变疑，be前提）\n回答：Yes, S was/were. / No, S wasn't/weren't.",
+    quizQ: "There ______ more than forty people at the meeting. 选 was 还是 were？",
+    quizA: "选 were。more than forty people（超过40人）是复数主语，匹配复数过去式 were。"
+  },
+  M5: {
+    id: "M5", title: "轨B：V 句型系统", short: "实义动词 · 借did · 必还原",
+    source: "video", priority: "now", time: "21:33–25:56",
+    what: "不含 be 动词、以具体动作词（watched/caught/went/stayed）作谓语的句子体系。",
+    role: "期末最高频失分区：变否定与疑问不能直接加 not 或把动词提前，必须求助助动词（过去时 didn't/Did，现在时 don't/doesn't/Do/Does），且助动词后动词一律还原原形。",
+    formula: "肯定：S + 动词过去式 + 其他.\n否定：S + didn't + V原形 + O.\n一般疑问：Did + S + V原形 + 其他?\n特殊疑问：Wh-/How + did + S + V原形 + O?",
+    quizQ: "把 Father slept all day last Monday. 改为一般疑问句。",
+    quizA: "Did father sleep all day last Monday?（无be借Did，过去式 slept 还原为原形 sleep）。"
+  },
+  M6: {
+    id: "M6", title: "动词过去式变形引擎", short: "规则直去双变 + 23不规则",
+    source: "video", priority: "later", time: "25:56–28:16",
+    what: "把动词原形变成过去式（用于肯定句）或把过去式逆向还原成原形（用于 didn't / Did 后）的双向词形库。",
+    role: "既服务肯定句正确拼写，也服务否定/疑问句的“还原原形”（例如看到 caught→catch、went→go、slept→sleep、got→get）。",
+    formula: "规则【直去双变】：\n• 直：walked, played\n• 去：danced, smiled\n• 双：stopped, hopped, slipped\n• 变：studied, cried\n不规则陷阱：cut→cut, put→put, read→read (/red/)",
+    quizQ: "The man read newspaper yesterday morning. 句中 read 的发音是什么？",
+    quizA: "读作 /red/（与红色 red 同音），虽然拼写和原形一样，但语境是过去时 yesterday morning。"
+  },
+  M7: {
+    id: "M7", title: "对划线提问“四步法”", short: "一定 · 二去 · 三变 · 四拼",
+    source: "video", priority: "trigger", time: "18:30–19:43, 25:19–25:56",
+    what: "横跨 Be 句型与 V 句型的统一解题程序：一定（定疑问词）、二去（去掉划线部分）、三变（剩余改一般疑问句）、四拼（拼接大小写与问号）。",
+    role: "彻底杜绝“漏去划线词”“语序倒装失败”“忘记首字母大写”等低级扣分。",
+    formula: "六大疑问词：What(事件) / Where(地点) / When(时间) / Who(人物) / How(方式) / Why(原因)\n例1(Be)：They were in Beijing in 2021. → When were they in Beijing?\n例2(V)：They went to the cinema yesterday. → When did they go to the cinema?",
+    quizQ: "为什么四步法中“二去（去掉划线部分）”绝不能省？",
+    quizA: "划线部分就是你想问的答案，如果留在问句里就等于“自问自答”，语法与语义均错误。"
+  },
+  M8: {
+    id: "M8", title: "句型转化与人称联动", short: "I/we→you · I was→Were you · 补do",
+    source: "video", priority: "trigger", time: "23:44–24:25, 33:51–34:56",
+    what: "横跨时态与句型的细节转换规则：第一/二人称互换、主语变化触发 be 动词同步改变，以及对动作提问时补留动词原形 do。",
+    role: "视频最后压轴题（第 3 题 I was very busy last week.）与 V 句型特殊疑问句的头号拉分点。",
+    formula: "① 人称互换：I/we → you，my/our → your\n② Be 联动：I was... → 疑问 Were you...?；答句 No, I wasn't.\n③ 对动作提问补 do：I stayed at home yesterday. → What did you do yesterday?",
+    quizQ: "把 I was very busy last week. 改为一般疑问句，为什么不是 Was you...?",
+    quizA: "I 变成 you 之后，与 you 搭配的过去式 be 动词必须同步由 was 变为 Were：Were you very busy last week?"
+  },
+  M9: {
+    id: "M9", title: "6大考场异常排雷回路", short: "助动词还原 / 复数变形 / 防三单误用",
+    source: "gap", priority: "now", time: "全片跨模块汇总",
+    what: "将分散在 36 分钟各练习题中的 6 类真实高频失分坑收拢为交卷前的最后一道自动检查回路。",
+    role: "帮助孩子在写完答案后主动“找茬”：查复数、查助动词还原、查三单误用、查 be 联动、查补 do、查 just now。",
+    formula: "交卷 6 查：\n1. Did/didn't 后动词还原了吗？\n2. 过去时是不是手滑加了三单 -s？\n3. I→you 时 was 改成 Were 了吗？\n4. 对动作提问补 do 了吗？\n5. 选词填空 both/复数主语加 -s 了吗？\n6. just now 没看成 now 吧？",
+    quizQ: "选词填空：There are trees on both ______ of the road.（词库给 side），直接填 side 对吗？",
+    quizA: "不对！必须填复数 sides。看到 both（两个都）且题目要求“用正确形式”，就要触发名词复数检查。"
+  },
+  M10: {
+    id: "M10", title: "下游考场 3 类题型验收", short: "选词填空10 + 单选10 + 句型转换4",
+    source: "video", priority: "now", time: "08:59–13:06, 19:44–21:32, 28:17–31:18, 34:56–36:30",
+    what: "原视频全部 24 道随堂实战题：词汇选词填空 2 组（10 题）、Be 句型单选（5 题）、V 句型单选（5 题）、综合句型转换（4 题）。",
+    role: "检验整张知识地图是否真正打通的最终验收标准——能讲出每题的“红框线索/时间词/轨型/排除理由”才算真掌握。",
+    formula: "通用解题三步：看时间标志词 → 看主语与句型（有无be） → 看句意与词形复核\n额外妙招：单选可直接用“语法自身错误”（如 Did+watched）秒排干扰项！",
+    quizQ: "单选：The bus was late, so Alex and Sam ______ also late this morning. 怎么同时用到句意与主语？",
+    quizA: "由 so 和 also 判断为肯定“也迟到了”（排 weren't），再由 Alex and Sam 两人复数定 were。"
+  }
+};
+
+// =========================================================================
+// TWO 2D VIEWS (SAME CONCEPT IDS, EXPLICIT VERB-PHRASE EDGE LABELS)
+// =========================================================================
+const VIEWS = {
+  arch: {
+    viewBox: "0 0 1220 620",
+    lanes: [
+      { x: 14,  y: 12, w: 224, h: 594, label: "上游输入层（词库与信号）", bg: "#f1f6f8" },
+      { x: 356, y: 12, w: 256, h: 594, label: "核心双轨引擎（Be vs V）", bg: "#eef7f6" },
+      { x: 730, y: 12, w: 236, h: 594, label: "横跨工具与排雷层", bg: "#f8f6f0" },
+      { x: 1060,y: 12, w: 148, h: 594, label: "下游验收", bg: "#f3f6fb" }
+    ],
+    nodes: [
+      { id: "M1", x: 28,   y: 62,  w: 196, h: 104 },
+      { id: "M2", x: 28,   y: 242, w: 196, h: 106 },
+      { id: "M3", x: 28,   y: 446, w: 196, h: 108 },
+      { id: "M4", x: 372,  y: 74,  w: 224, h: 112 },
+      { id: "M5", x: 372,  y: 242, w: 224, h: 114 },
+      { id: "M6", x: 372,  y: 448, w: 224, h: 106 },
+      { id: "M7", x: 744,  y: 74,  w: 208, h: 112 },
+      { id: "M8", x: 744,  y: 242, w: 208, h: 114 },
+      { id: "M9", x: 744,  y: 448, w: 208, h: 108 },
+      { id: "M10",x: 1070, y: 214, w: 128, h: 170 }
+    ],
+    edges: [
+      { id: "e1", from: "M1", to: "M10", path: "M 224 78 C 480 26, 980 26, 1134 214", label: "供给词义与复数变形", lx: 675, ly: 34, kind: "main" },
+      { id: "e2", from: "M2", to: "M4",  path: "M 224 272 C 296 240, 296 146, 372 132", label: "触发was/were", lx: 296, ly: 192, kind: "main" },
+      { id: "e3", from: "M2", to: "M5",  path: "M 224 298 L 372 298", label: "触发过去式/did", lx: 296, ly: 298, kind: "main" },
+      { id: "e4", from: "M3", to: "M5",  path: "M 224 492 C 296 462, 296 348, 372 330", label: "仅现在时触发三单", lx: 296, ly: 410, kind: "muted" },
+      { id: "e5", from: "M6", to: "M5",  path: "M 484 448 L 484 356", label: "双向供给变形/还原", lx: 484, ly: 402, kind: "main" },
+      { id: "e6", from: "M4", to: "M7",  path: "M 596 118 L 744 118", label: "be提前入四步", lx: 670, ly: 118, kind: "main" },
+      { id: "e7", from: "M5", to: "M7",  path: "M 596 266 C 670 244, 670 166, 744 150", label: "借did入四步", lx: 670, ly: 174, kind: "main" },
+      { id: "e8", from: "M4", to: "M8",  path: "M 596 154 C 670 184, 670 250, 744 268", label: "I was→Were you", lx: 670, ly: 218, kind: "main" },
+      { id: "e9", from: "M5", to: "M8",  path: "M 596 312 L 744 312", label: "动作提问补do", lx: 670, ly: 312, kind: "main" },
+      { id: "e10",from: "M7", to: "M10", path: "M 952 132 C 1016 142, 1020 232, 1070 252", label: "输出提问", lx: 1010, ly: 168, kind: "main" },
+      { id: "e11",from: "M8", to: "M10", path: "M 952 298 L 1070 298", label: "输出转换", lx: 1010, ly: 298, kind: "main" },
+      { id: "e12",from: "M10",to: "M9",  path: "M 1134 384 C 1106 502, 1030 502, 952 502", label: "异常核查回路", lx: 1044, ly: 492, kind: "danger" },
+      { id: "e13",from: "M9", to: "M6",  path: "M 744 502 L 596 502", label: "退回核查词形", lx: 670, ly: 502, kind: "danger" }
+    ]
+  },
+  flow: {
+    viewBox: "0 0 1220 620",
+    lanes: [
+      { x: 14, y: 12,  w: 1192, h: 168, label: "步骤 1–2：审题分流（词汇题 vs 语法题 · 定时态）", bg: "#f1f6f8" },
+      { x: 14, y: 204, w: 1192, h: 186, label: "步骤 3–4：核心执行（Be 轨 / V 轨 · 四步提问法与动词变形）", bg: "#eef7f6" },
+      { x: 14, y: 416, w: 1192, h: 190, label: "步骤 5：人称联动、6 大异常排雷回路与最终交卷验收", bg: "#fdf8f3" }
+    ],
+    nodes: [
+      { id: "M1",  x: 34,  y: 52,  w: 220, h: 104 },
+      { id: "M2",  x: 376, y: 52,  w: 256, h: 104 },
+      { id: "M3",  x: 816, y: 52,  w: 268, h: 104 },
+      { id: "M4",  x: 34,  y: 252, w: 220, h: 114 },
+      { id: "M5",  x: 360, y: 252, w: 236, h: 114 },
+      { id: "M6",  x: 734, y: 252, w: 186, h: 114 },
+      { id: "M7",  x: 1018,y: 252, w: 170, h: 114 },
+      { id: "M8",  x: 68,  y: 468, w: 252, h: 110 },
+      { id: "M9",  x: 454, y: 468, w: 264, h: 110 },
+      { id: "M10", x: 868, y: 468, w: 260, h: 110 }
+    ],
+    edges: [
+      { id: "f1", from: "M1", to: "M9",  path: "M 144 156 C 144 218, 298 220, 304 420 C 308 456, 390 486, 454 494", label: "词汇查单复数", lx: 304, ly: 312, kind: "muted" },
+      { id: "f2", from: "M2", to: "M4",  path: "M 456 156 C 400 202, 224 202, 166 252", label: "句中有be→Be轨", lx: 292, ly: 192, kind: "main" },
+      { id: "f3", from: "M2", to: "M5",  path: "M 504 156 L 478 252", label: "句中无be→V轨", lx: 504, ly: 192, kind: "main" },
+      { id: "f4", from: "M2", to: "M3",  path: "M 632 104 L 816 104", label: "若现在时→查三单", lx: 724, ly: 104, kind: "muted" },
+      { id: "f5", from: "M3", to: "M5",  path: "M 884 156 C 810 202, 626 202, 542 252", label: "定原形/三单/does", lx: 724, ly: 192, kind: "muted" },
+      { id: "f6", from: "M5", to: "M6",  path: "M 596 309 L 734 309", label: "变形/助动还原", lx: 665, ly: 309, kind: "main" },
+      { id: "f7", from: "M6", to: "M7",  path: "M 920 309 L 1018 309", label: "划线提问", lx: 969, ly: 309, kind: "main" },
+      { id: "f8", from: "M4", to: "M8",  path: "M 138 366 L 164 468", label: "查I was→Were you", lx: 152, ly: 416, kind: "main" },
+      { id: "f9", from: "M5", to: "M8",  path: "M 424 366 C 378 414, 286 436, 250 468", label: "查补do与人称", lx: 356, ly: 416, kind: "main" },
+      { id: "f10",from: "M7", to: "M9",  path: "M 1102 366 C 1070 426, 756 426, 654 468", label: "四步完毕入排雷", lx: 882, ly: 416, kind: "main" },
+      { id: "f11",from: "M8", to: "M9",  path: "M 320 524 L 454 524", label: "进入终审", lx: 387, ly: 524, kind: "main" },
+      { id: "f12",from: "M9", to: "M10", path: "M 718 524 L 868 524", label: "零错误交卷", lx: 793, ly: 524, kind: "main" },
+      { id: "f13",from: "M9", to: "M5",  path: "M 578 468 C 578 416, 528 398, 514 366", label: "未还原→退回修正", lx: 562, ly: 416, kind: "danger" }
+    ]
+  }
+};
+
+// =========================================================================
+// GUIDED TOUR & CONDITIONAL BRANCHING
+// =========================================================================
+const TOUR_STEPS = [
+  {
+    node: "M2",
+    nodes: ["M2"],
+    edges: [],
+    title: "步骤 1 / 5 · 探测时间标志词",
+    text: "拿视频压轴题：<code>Last weekend, she got up very early.</code>（对 Last weekend 划线提问）。第一步扫出 <strong>Last weekend</strong>（last 类时间标志词），立刻锁定<strong>一般过去时</strong>！"
+  },
+  {
+    node: "M5",
+    nodes: ["M2", "M5"],
+    edges: ["e3", "f3"],
+    title: "步骤 2 / 5 · 有无 be 动词双轨分流",
+    text: "检查句中谓语 <code>got up</code>：没有 <code>am/is/are/was/were</code>，因此不走 Be 轨，直接分流进入<strong>轨 B（V 句型实义动词系统）</strong>，准备借用助动词 <code>did</code>！"
+  },
+  {
+    node: "M6",
+    nodes: ["M5", "M6"],
+    edges: ["e5", "f6"],
+    title: "步骤 3 / 5 · 启动动词逆向还原引擎",
+    text: "助动词 <code>did</code> 一旦出现，后面的过去式 <code>got</code> 必须查不规则动词表（<code>get → got</code>）<strong>逆向还原为原形 <code>get</code></strong>！这是最容易丢分的一步。"
+  },
+  {
+    node: "M7",
+    nodes: ["M5", "M6", "M7"],
+    edges: ["e5", "e7", "f6", "f7"],
+    title: "步骤 4 / 5 · 套用“一定、二去、三变、四拼”四步法",
+    text: "① 一定：Last weekend 是时间→<code>When</code>；② 二去：删掉 Last weekend；③ 三变：<code>did she get up very early?</code>；④ 四拼：<strong><code>When did she get up very early?</code></strong>"
+  },
+  {
+    node: "M9",
+    nodes: ["M7", "M9", "M10"],
+    edges: ["e10", "e12", "f10", "f12"],
+    title: "步骤 5 / 5 · 过 6 大排雷回路，验收满分交卷",
+    text: "最后快速扫一遍排雷清单：首字母 <code>W</code> 大写了吗？问号改了吗？<code>did</code> 后的 <code>get</code> 还原了吗？全绿通过！你也可以点击下方<strong>条件分叉实验</strong>，看看改掉一个条件后路径如何变化。"
+  }
+];
+
+const BRANCH_DEMOS = {
+  base: {
+    nodes: ["M2", "M5", "M6", "M7", "M10"],
+    edges: ["e3", "e5", "e7", "e10", "f3", "f6", "f7", "f10", "f12"],
+    focus: "M7",
+    text: "<strong>原题路径：</strong><code>Last weekend, she got up very early.</code> → 过去时（M2）→ V 轨（M5）→ <code>got</code> 还原 <code>get</code>（M6）→ 四步拼出 <code>When did she get up very early?</code>（M7）。"
+  },
+  present: {
+    nodes: ["M2", "M3", "M5", "M7"],
+    edges: ["e3", "e4", "e7", "f3", "f4", "f5"],
+    focus: "M3",
+    text: "<strong>分叉 A（改时间词）：</strong>把 <code>Last weekend</code> 改为 <code>Every weekend</code> → 切回<strong>一般现在时</strong>！立刻激活<strong>三单识别器（M3）</strong>，因 <code>she</code> 是三单，助动词从 <code>did</code> 切换为 <code>does</code> → <code>When does she get up very early?</code>"
+  },
+  be: {
+    nodes: ["M2", "M4", "M8", "M9"],
+    edges: ["e2", "e8", "f2", "f8", "f11"],
+    focus: "M4",
+    text: "<strong>分叉 B（改句型为 Be 句型）：</strong>换视频第 3 题 <code>I was very busy last week.</code> 改一般疑问句 → 句中含 <code>was</code>，切入<strong>轨 A（M4 Be 句型）</strong>，不借 <code>did</code>；且 <code>I→you</code> 触发<strong>人称与 be 联动（M8）</strong>，<code>was</code> 必须联动改为 <code>Were</code> → <code>Were you very busy last week?</code>"
+  },
+  what: {
+    nodes: ["M2", "M5", "M7", "M8", "M9"],
+    edges: ["e3", "e7", "e9", "f3", "f9", "f11"],
+    focus: "M8",
+    text: "<strong>分叉 C（改划线目标为动作）：</strong>原句 <code>I stayed at home yesterday.</code> 对 <code>stayed at home</code> 提问 → 原动词短语被删去，触发<strong>补 <code>do</code> 铁律（M8）</strong>与 <code>I→you</code> 转换 → <code>What did you do yesterday?</code>（漏 <code>do</code> 即扣分！）。"
+  }
+};
+
+// =========================================================================
+// FULL VOCABULARY DATA (71 WORDS — 100% MATCHING VIDEO)
+// =========================================================================
+const VOCAB = [
+  // r1: Lions and Buffaloes (9 five-star + 6 three-star)
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"cub", ipa:"/kʌb/", pos:"n.", cn:"幼崽（复数 cubs）" },
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"took(take) care of", ipa:"/tʊk/", pos:"搭配", cn:"照顾，照料" },
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"themselves", ipa:"/ðəm'selvz/", pos:"pron.", cn:"他/她/它们自己" },
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"nearer and nearer", ipa:"/nɪə/", pos:"搭配", cn:"越来越近" },
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"woke(wake) up", ipa:"/wəʊk/", pos:"搭配", cn:"醒来，叫醒" },
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"heavy", ipa:"/'hevɪ/", pos:"adj.", cn:"沉重的" },
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"race over", ipa:"/reɪs/", pos:"搭配", cn:"跑到，赶到" },
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"scare ___ away", ipa:"/skeə/", pos:"搭配", cn:"吓跑……" },
+  { r:"r1", book:"Lions and Buffaloes", s:5, w:"turn", ipa:"/tɜːn/", pos:"v.", cn:"转身" },
+  { r:"r1", book:"Lions and Buffaloes", s:3, w:"buffalo", ipa:"/'bʌfələʊ/", pos:"n.", cn:"水牛，野牛" },
+  { r:"r1", book:"Lions and Buffaloes", s:3, w:"bush(es)", ipa:"/bʊʃ/", pos:"n.", cn:"灌木，矮树丛" },
+  { r:"r1", book:"Lions and Buffaloes", s:3, w:"herd", ipa:"/hɜːd/", pos:"n.", cn:"兽群，畜群（a herd of）" },
+  { r:"r1", book:"Lions and Buffaloes", s:3, w:"cross", ipa:"/krɒs/", pos:"adj.", cn:"生气的【熟词生义】" },
+  { r:"r1", book:"Lions and Buffaloes", s:3, w:"horn", ipa:"/hɔːn/", pos:"n.", cn:"角" },
+  { r:"r1", book:"Lions and Buffaloes", s:3, w:"roar", ipa:"/rɔː/", pos:"v.", cn:"咆哮；吼叫" },
+  // r2: More Spaghetti! (8 five-star + 6 three-star)
+  { r:"r2", book:"More Spaghetti!", s:5, w:"a little bit", ipa:"/'lɪtl/", pos:"搭配", cn:"一点，有点" },
+  { r:"r2", book:"More Spaghetti!", s:5, w:"scared", ipa:"/skeəd/", pos:"adj.", cn:"害怕的" },
+  { r:"r2", book:"More Spaghetti!", s:5, w:"more", ipa:"/mɔː/", pos:"adj.", cn:"更多的" },
+  { r:"r2", book:"More Spaghetti!", s:5, w:"before", ipa:"/bɪ'fɔː/", pos:"adv.", cn:"在…之前" },
+  { r:"r2", book:"More Spaghetti!", s:5, w:"pleased", ipa:"/pliːzd/", pos:"adj.", cn:"高兴的" },
+  { r:"r2", book:"More Spaghetti!", s:5, w:"make up the bed", ipa:"/", pos:"搭配", cn:"整理床铺" },
+  { r:"r2", book:"More Spaghetti!", s:5, w:"much better", ipa:"/", pos:"搭配", cn:"好(太)多了" },
+  { r:"r2", book:"More Spaghetti!", s:5, w:"smell", ipa:"/smel/", pos:"v.", cn:"嗅；闻" },
+  { r:"r2", book:"More Spaghetti!", s:3, w:"spaghetti", ipa:"/spə'ɡeti/", pos:"n.", cn:"意大利面" },
+  { r:"r2", book:"More Spaghetti!", s:3, w:"each", ipa:"/iːtʃ/", pos:"adv.", cn:"每，各自" },
+  { r:"r2", book:"More Spaghetti!", s:3, w:"hope", ipa:"/həʊp/", pos:"v.", cn:"希望" },
+  { r:"r2", book:"More Spaghetti!", s:3, w:"until", ipa:"/ən'tɪl/", pos:"prep.", cn:"到…为止" },
+  { r:"r2", book:"More Spaghetti!", s:3, w:"beside", ipa:"/bɪ'saɪd/", pos:"prep.", cn:"在旁边" },
+  { r:"r2", book:"More Spaghetti!", s:3, w:"slip(slipped)", ipa:"/slɪp/", pos:"v.", cn:"滑倒；滑动（双写p）" },
+  // r3: The Secret Cave (8 five-star + 7 three-star)
+  { r:"r3", book:"The Secret Cave", s:5, w:"secret", ipa:"/'siːkrət/", pos:"adj./n.", cn:"秘密的；秘密" },
+  { r:"r3", book:"The Secret Cave", s:5, w:"cave", ipa:"/keɪv/", pos:"n.", cn:"洞穴；山洞" },
+  { r:"r3", book:"The Secret Cave", s:5, w:"holiday", ipa:"/'hɒlədeɪ/", pos:"n.", cn:"假日；假期" },
+  { r:"r3", book:"The Secret Cave", s:5, w:"other things", ipa:"/", pos:"搭配", cn:"其他东西" },
+  { r:"r3", book:"The Secret Cave", s:5, w:"work hard", ipa:"/hɑːd/", pos:"搭配", cn:"努力工作/努力干活" },
+  { r:"r3", book:"The Secret Cave", s:5, w:"everywhere", ipa:"/'evriweə/", pos:"adv.", cn:"到处" },
+  { r:"r3", book:"The Secret Cave", s:5, w:"dark", ipa:"/dɑːk/", pos:"adj.", cn:"深色的；黑暗的" },
+  { r:"r3", book:"The Secret Cave", s:5, w:"something", ipa:"/'sʌmθɪŋ/", pos:"pron.", cn:"某物，某事" },
+  { r:"r3", book:"The Secret Cave", s:3, w:"notice", ipa:"/'nəʊtɪs/", pos:"n.", cn:"指示牌【一词多义】" },
+  { r:"r3", book:"The Secret Cave", s:3, w:"track", ipa:"/træk/", pos:"n.", cn:"踪迹；轨道" },
+  { r:"r3", book:"The Secret Cave", s:3, w:"remember", ipa:"/rɪ'membə/", pos:"v.", cn:"记得" },
+  { r:"r3", book:"The Secret Cave", s:3, w:"soon", ipa:"/suːn/", pos:"adv.", cn:"不久；马上" },
+  { r:"r3", book:"The Secret Cave", s:3, w:"muddy", ipa:"/'mʌdi/", pos:"adj.", cn:"泥泞的" },
+  { r:"r3", book:"The Secret Cave", s:3, w:"glow-worm", ipa:"/", pos:"n.", cn:"萤火虫" },
+  { r:"r3", book:"The Secret Cave", s:3, w:"forget", ipa:"/fə'ɡet/", pos:"v.", cn:"忘记" },
+  // r4: The Work Helicopter (8 five-star + 5 three-star)
+  { r:"r4", book:"The Work Helicopter", s:5, w:"airport", ipa:"/ˈeəpɔːt/", pos:"n.", cn:"机场" },
+  { r:"r4", book:"The Work Helicopter", s:5, w:"people", ipa:"/ˈpiːpl/", pos:"n.", cn:"人，人们（复数）" },
+  { r:"r4", book:"The Work Helicopter", s:5, w:"silly", ipa:"/ˈsɪli/", pos:"adj.", cn:"愚蠢的，可笑的" },
+  { r:"r4", book:"The Work Helicopter", s:5, w:"helicopter", ipa:"/ˈhelɪkɒptə(r)/", pos:"n.", cn:"直升机" },
+  { r:"r4", book:"The Work Helicopter", s:5, w:"pilot", ipa:"/ˈpaɪlət/", pos:"n.", cn:"飞行员" },
+  { r:"r4", book:"The Work Helicopter", s:5, w:"truck", ipa:"/trʌk/", pos:"n.", cn:"卡车" },
+  { r:"r4", book:"The Work Helicopter", s:5, w:"lift", ipa:"/lɪft/", pos:"v.", cn:"举起，提升" },
+  { r:"r4", book:"The Work Helicopter", s:5, w:"roof", ipa:"/ruːf/", pos:"n.", cn:"屋顶；顶部" },
+  { r:"r4", book:"The Work Helicopter", s:3, w:"side", ipa:"/saɪd/", pos:"n.", cn:"面；边（both sides）" },
+  { r:"r4", book:"The Work Helicopter", s:3, w:"runway", ipa:"/ˈrʌnweɪ/", pos:"n.", cn:"跑道；滑道" },
+  { r:"r4", book:"The Work Helicopter", s:3, w:"shed", ipa:"/ʃed/", pos:"n.", cn:"棚，库" },
+  { r:"r4", book:"The Work Helicopter", s:3, w:"build", ipa:"/bɪld/", pos:"v.", cn:"建造" },
+  { r:"r4", book:"The Work Helicopter", s:3, w:"wave", ipa:"/weɪv/", pos:"v.", cn:"挥动；挥手示意" },
+  // r5: Jordan at the Big Game (8 five-star + 6 three-star)
+  { r:"r5", book:"Jordan at the Big Game", s:5, w:"notice", ipa:"/ˈnəʊtɪs/", pos:"n.", cn:"通知【一词多义】" },
+  { r:"r5", book:"Jordan at the Big Game", s:5, w:"ticket", ipa:"/ˈtɪkɪt/", pos:"n.", cn:"票" },
+  { r:"r5", book:"Jordan at the Big Game", s:5, w:"lucky", ipa:"/ˈlʌki/", pos:"adj.", cn:"幸运的" },
+  { r:"r5", book:"Jordan at the Big Game", s:5, w:"field", ipa:"/fiːld/", pos:"n.", cn:"球场；场地" },
+  { r:"r5", book:"Jordan at the Big Game", s:5, w:"step", ipa:"/step/", pos:"n.", cn:"阶梯；台阶" },
+  { r:"r5", book:"Jordan at the Big Game", s:5, w:"pick (picked)", ipa:"/pɪk/", pos:"v.", cn:"挑选" },
+  { r:"r5", book:"Jordan at the Big Game", s:5, w:"another", ipa:"/əˈnʌðə(r)/", pos:"adj.", cn:"另一个的" },
+  { r:"r5", book:"Jordan at the Big Game", s:5, w:"cheer (cheered)", ipa:"/tʃɪə(r)/", pos:"v.", cn:"为……欢呼" },
+  { r:"r5", book:"Jordan at the Big Game", s:3, w:"ground", ipa:"/ɡraʊnd/", pos:"n.", cn:"球场/场地" },
+  { r:"r5", book:"Jordan at the Big Game", s:3, w:"winner", ipa:"/ˈwɪnə(r)/", pos:"n.", cn:"获胜者" },
+  { r:"r5", book:"Jordan at the Big Game", s:3, w:"jersey", ipa:"/ˈdʒɜːzi/", pos:"n.", cn:"足球衫" },
+  { r:"r5", book:"Jordan at the Big Game", s:3, w:"shake (shaking)", ipa:"/ʃeɪk/", pos:"v.", cn:"颤抖" },
+  { r:"r5", book:"Jordan at the Big Game", s:3, w:"together", ipa:"/təˈɡeðə(r)/", pos:"adv.", cn:"一起" },
+  { r:"r5", book:"Jordan at the Big Game", s:3, w:"captain", ipa:"/ˈkæptɪn/", pos:"n.", cn:"队长" }
+];
+
+const IRREGULAR = [
+  { p:"begin → began", cn:"开始" }, { p:"cut → cut", cn:"切割（不变！）", trap:true },
+  { p:"drink → drank", cn:"喝" }, { p:"buy → bought", cn:"买" },
+  { p:"write → wrote", cn:"写" }, { p:"put → put", cn:"放置（不变！）", trap:true },
+  { p:"break → broke", cn:"打破" }, { p:"come → came", cn:"来" },
+  { p:"eat → ate", cn:"吃" }, { p:"get → got", cn:"拿到" },
+  { p:"have → had", cn:"有" }, { p:"go → went", cn:"去" },
+  { p:"make → made", cn:"制作" }, { p:"fly → flew", cn:"飞" },
+  { p:"stand → stood", cn:"站" }, { p:"read → read", cn:"读（音/red/！）", trap:true },
+  { p:"win → won", cn:"赢" }, { p:"see → saw", cn:"看见" },
+  { p:"sit → sat", cn:"坐" }, { p:"know → knew", cn:"知道" },
+  { p:"tell → told", cn:"告诉" }, { p:"do → did", cn:"做" },
+  { p:"take → took", cn:"拿，穿" },
+  { p:"wake → woke", cn:"醒来（例题拓展）" }, { p:"feel → felt", cn:"感觉（例题拓展）" },
+  { p:"catch → caught", cn:"抓住（例题拓展）" }, { p:"send → sent", cn:"送/寄（例题拓展）" },
+  { p:"drive → drove", cn:"驾驶（例题拓展）" }, { p:"sleep → slept", cn:"睡觉（例题拓展）" }
+];
+
+// =========================================================================
+// SVG RENDERER & INTERACTION STATE
+// =========================================================================
+let currentView = "arch";
+let selectedId = "M2";
+let tourActive = false;
+let tourIdx = 0;
+let highlightSet = null; // { nodes: Set, edges: Set }
+let scale = 1, tx = 0, ty = 0;
+let dragging = false, dragStartX = 0, dragStartY = 0;
+
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent = null) {
+  const node = document.createElementNS(svgNS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+function renderMap() {
+  const view = VIEWS[currentView];
+  const svg = document.getElementById("map-svg");
+  svg.setAttribute("viewBox", view.viewBox);
+  const vp = document.getElementById("viewport");
+  vp.innerHTML = "";
+  applyTransform();
+
+  // Lanes
+  const laneG = el("g", {}, vp);
+  for (const ln of view.lanes) {
+    el("rect", {
+      x: ln.x, y: ln.y, width: ln.w, height: ln.h, rx: 10,
+      fill: ln.bg, stroke: "#d9e4ea", "stroke-width": 1
+    }, laneG);
+    const t = el("text", {
+      x: ln.x + 12, y: ln.y + 22,
+      fill: "#475569", "font-size": 12.5, "font-weight": 700
+    }, laneG);
+    t.textContent = ln.label;
+  }
+
+  // Edges
+  const edgeG = el("g", {}, vp);
+  for (const e of view.edges) {
+    const g = el("g", { class: "edge-g", "data-edge": e.id, "data-from": e.from, "data-to": e.to }, edgeG);
+    const isDanger = e.kind === "danger";
+    const isMuted = e.kind === "muted";
+    const stroke = isDanger ? "#b91c1c" : (isMuted ? "#64748b" : "#0f6e6e");
+    const marker = isDanger ? "url(#arrow-danger)" : (isMuted ? "url(#arrow-muted)" : "url(#arrow-main)");
+    el("path", {
+      d: e.path, fill: "none", stroke, "stroke-width": isDanger ? 2 : 2.1,
+      "stroke-dasharray": isDanger ? "6 4" : (isMuted ? "4 3" : "none"),
+      "marker-end": marker
+    }, g);
+    // Label pill
+    const lw = e.label.length * 10.5 + 14;
+    el("rect", {
+      x: e.lx - lw / 2, y: e.ly - 11, width: lw, height: 19, rx: 9,
+      fill: isDanger ? "#fef2f2" : "#ffffff",
+      stroke: isDanger ? "#fca5a5" : "#d8e1e8", "stroke-width": 1
+    }, g);
+    const lt = el("text", {
+      x: e.lx, y: e.ly + 2.5, "text-anchor": "middle",
+      fill: isDanger ? "#991b1b" : "#334155", "font-size": 10.5, "font-weight": 600
+    }, g);
+    lt.textContent = e.label;
+  }
+
+  // Nodes
+  const nodeG = el("g", {}, vp);
+  for (const pos of view.nodes) {
+    const data = NODES[pos.id];
+    const isGap = data.source === "gap";
+    const g = el("g", { class: "node-g", "data-node": pos.id, tabindex: "0", role: "button", "aria-label": data.title }, nodeG);
+    g.addEventListener("click", () => selectNode(pos.id, true));
+    g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectNode(pos.id, true); } });
+
+    el("rect", {
+      class: "node-box",
+      x: pos.x, y: pos.y, width: pos.w, height: pos.h, rx: 10,
+      fill: isGap ? "#fef7e6" : "#ffffff",
+      stroke: isGap ? "#b45309" : "#0f6e6e",
+      "stroke-width": 1.8,
+      "stroke-dasharray": isGap ? "6 4" : "none"
+    }, g);
+
+    // Top badge pill inside node
+    const pillW = isGap ? 64 : 64;
+    el("rect", {
+      x: pos.x + 10, y: pos.y + 9, width: pillW, height: 18, rx: 5,
+      fill: isGap ? "#fde68a" : "#e6f4f3"
+    }, g);
+    const badgeTxt = el("text", {
+      x: pos.x + 10 + pillW / 2, y: pos.y + 21.5, "text-anchor": "middle",
+      fill: isGap ? "#92400e" : "#0a5252", "font-size": 10.5, "font-weight": 700
+    }, g);
+    badgeTxt.textContent = isGap ? "补漏提醒" : "视频原讲";
+
+    // ID tag top-right
+    const idTxt = el("text", {
+      x: pos.x + pos.w - 10, y: pos.y + 21, "text-anchor": "end",
+      fill: "#64748b", "font-size": 10.5, "font-family": "ui-monospace, Menlo, monospace"
+    }, g);
+    idTxt.textContent = data.id;
+
+    // Title (wrap if narrow)
+    const titleLines = wrapText(data.title, pos.w < 175 ? 9 : 13);
+    titleLines.forEach((line, idx) => {
+      const tt = el("text", {
+        x: pos.x + 11, y: pos.y + 46 + idx * 17,
+        fill: "#0f172a", "font-size": 13.5, "font-weight": 700
+      }, g);
+      tt.textContent = line;
+    });
+
+    // Short subtitle
+    const subY = pos.y + 46 + titleLines.length * 17 + 4;
+    const subLines = wrapText(data.short, pos.w < 175 ? 11 : 17);
+    subLines.slice(0, 2).forEach((line, idx) => {
+      const st = el("text", {
+        x: pos.x + 11, y: subY + idx * 15,
+        fill: "#475569", "font-size": 11.2
+      }, g);
+      st.textContent = line;
+    });
+  }
+
+  updateVisualHighlight();
+}
+
+function wrapText(str, maxChars) {
+  const out = [];
+  let cur = "";
+  for (const ch of str) {
+    cur += ch;
+    if (cur.length >= maxChars) { out.push(cur); cur = ""; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+function updateVisualHighlight() {
+  const view = VIEWS[currentView];
+  const nodeEls = document.querySelectorAll(".node-g");
+  const edgeEls = document.querySelectorAll(".edge-g");
+
+  if (highlightSet) {
+    nodeEls.forEach(g => {
+      const id = g.getAttribute("data-node");
+      g.classList.toggle("selected", id === selectedId);
+      g.classList.toggle("dimmed", !highlightSet.nodes.has(id));
+      g.classList.remove("neighbor");
+    });
+    edgeEls.forEach(g => {
+      const eid = g.getAttribute("data-edge");
+      const active = highlightSet.edges.has(eid);
+      g.classList.toggle("active", active);
+      g.classList.toggle("dimmed", !active);
+      const p = g.querySelector("path");
+      if (active) { p.setAttribute("stroke", "#d97706"); p.setAttribute("marker-end", "url(#arrow-focus)"); }
+    });
+    return;
+  }
+
+  // Default: focus selected node + immediate neighbors
+  const neighbors = new Set([selectedId]);
+  const activeEdges = new Set();
+  for (const e of view.edges) {
+    if (e.from === selectedId || e.to === selectedId) {
+      neighbors.add(e.from); neighbors.add(e.to); activeEdges.add(e.id);
+    }
+  }
+  nodeEls.forEach(g => {
+    const id = g.getAttribute("data-node");
+    g.classList.toggle("selected", id === selectedId);
+    g.classList.toggle("neighbor", id !== selectedId && neighbors.has(id));
+    g.classList.toggle("dimmed", !neighbors.has(id));
+  });
+  edgeEls.forEach(g => {
+    const eid = g.getAttribute("data-edge");
+    const on = activeEdges.has(eid);
+    g.classList.toggle("active", on);
+    g.classList.toggle("dimmed", !on);
+  });
+}
+
+function selectNode(id, exitBranch = false) {
+  if (exitBranch && !tourActive) highlightSet = null;
+  selectedId = id;
+  renderDetail(id);
+  updateVisualHighlight();
+}
+
+function renderDetail(id) {
+  const n = NODES[id];
+  const view = VIEWS[currentView];
+  const related = view.edges.filter(e => e.from === id || e.to === id);
+  const prioMap = {
+    now: ['badge-now', '现在必掌握'],
+    trigger: ['badge-trigger', '遇题触发'],
+    later: ['badge-later', '考前巩固']
+  };
+  const [pClass, pText] = prioMap[n.priority];
+  const srcBadge = n.source === "gap"
+    ? `<span class="badge badge-gap">补漏提醒</span>`
+    : `<span class="badge badge-source">视频原讲</span>`;
+
+  const relChips = related.map(e => {
+    const targetId = e.from === id ? e.to : e.from;
+    const dir = e.from === id ? `→ ${e.label} →` : `← ${e.label} ←`;
+    return `<button class="chip-btn" onclick="selectNode('${targetId}', true)">${dir} ${NODES[targetId].id} ${NODES[targetId].title}</button>`;
+  }).join("");
+
+  document.getElementById("detail-panel").innerHTML = `
+    <div class="badge-row">
+      ${srcBadge}
+      <span class="badge ${pClass}">${pText}</span>
+      <span class="badge badge-time">${n.id} · ${n.time}</span>
+    </div>
+    <h3 class="detail-title">${n.title}</h3>
+    <div class="detail-section-label">它是什么（白话解释）</div>
+    <p class="detail-p">${n.what}</p>
+    <div class="detail-section-label">与期末做题的关系</div>
+    <p class="detail-p">${n.role}</p>
+    <div class="detail-section-label">核心公式 / 口诀速查</div>
+    <div class="formula-box">${n.formula.replace(/\n/g, "<br>")}</div>
+    <div class="quiz-box">
+      <strong>即时自测辨别：</strong>${n.quizQ}
+      <div style="margin-top:8px;"><button class="btn" onclick="this.nextElementSibling.classList.toggle('show')">查看答案与依据</button>
+        <div class="quiz-answer">${n.quizA}</div>
+      </div>
+    </div>
+    <div class="detail-section-label">关联节点（点击跳转）</div>
+    <div class="link-chips">${relChips || '<span style="font-size:13px;color:var(--muted)">暂无直接连线</span>'}</div>
+    <div style="margin-top:14px;">
+      <button class="btn" onclick="clearFocus()">显示全局所有连线</button>
+    </div>
+  `;
+}
+
+function clearFocus() {
+  highlightSet = null;
+  document.querySelectorAll(".node-g, .edge-g").forEach(el => {
+    el.classList.remove("dimmed", "active", "neighbor");
+  });
+}
+
+function switchView(v) {
+  currentView = v;
+  document.getElementById("tab-arch").classList.toggle("active", v === "arch");
+  document.getElementById("tab-flow").classList.toggle("active", v === "flow");
+  document.getElementById("tab-arch").setAttribute("aria-selected", v === "arch");
+  document.getElementById("tab-flow").setAttribute("aria-selected", v === "flow");
+  resetView(false);
+  renderMap();
+  renderDetail(selectedId);
+}
+
+// =========================================================================
+// TOUR & BRANCH CONTROLS
+// =========================================================================
+function toggleTour() {
+  if (tourActive) { closeTour(); return; }
+  tourActive = true;
+  tourIdx = 0;
+  document.getElementById("tour-bar").classList.add("open");
+  document.getElementById("btn-tour-toggle").classList.add("active");
+  applyTourStep();
+}
+function closeTour() {
+  tourActive = false;
+  highlightSet = null;
+  document.getElementById("tour-bar").classList.remove("open");
+  document.getElementById("btn-tour-toggle").classList.remove("active");
+  renderMap();
+  renderDetail(selectedId);
+}
+function tourStep(delta) {
+  tourIdx = (tourIdx + delta + TOUR_STEPS.length) % TOUR_STEPS.length;
+  applyTourStep();
+}
+function applyTourStep() {
+  const s = TOUR_STEPS[tourIdx];
+  selectedId = s.node;
+  highlightSet = { nodes: new Set(s.nodes), edges: new Set(s.edges) };
+  document.getElementById("tour-text").innerHTML = `<span class="tour-step-badge">${s.title}</span> ${s.text}`;
+  renderMap();
+  renderDetail(selectedId);
+}
+function applyBranch(key) {
+  const b = BRANCH_DEMOS[key];
+  selectedId = b.focus;
+  highlightSet = { nodes: new Set(b.nodes), edges: new Set(b.edges) };
+  document.getElementById("tour-text").innerHTML = `<span class="tour-step-badge">条件分叉对比</span> ${b.text}`;
+  ["base","present","be","what"].forEach(k => {
+    document.getElementById("br-" + k).classList.toggle("active", k === key);
+  });
+  renderMap();
+  renderDetail(selectedId);
+}
+
+// =========================================================================
+// ZOOM & PAN
+// =========================================================================
+function applyTransform() {
+  const vp = document.getElementById("viewport");
+  vp.setAttribute("transform", `translate(${tx}, ${ty}) scale(${scale})`);
+}
+function zoomBy(factor) {
+  scale = Math.max(0.65, Math.min(2.2, scale * factor));
+  applyTransform();
+}
+function resetView(clear = true) {
+  scale = 1; tx = 0; ty = 0;
+  applyTransform();
+  if (clear && !tourActive) clearFocus();
+}
+const svgEl = document.getElementById("map-svg");
+svgEl.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  zoomBy(e.deltaY < 0 ? 1.09 : 0.92);
+}, { passive: false });
+svgEl.addEventListener("mousedown", (e) => {
+  if (e.target.closest(".node-g")) return;
+  dragging = true; dragStartX = e.clientX - tx; dragStartY = e.clientY - ty;
+});
+window.addEventListener("mousemove", (e) => {
+  if (!dragging) return;
+  tx = e.clientX - dragStartX; ty = e.clientY - dragStartY;
+  applyTransform();
+});
+window.addEventListener("mouseup", () => { dragging = false; });
+
+// =========================================================================
+// CHECKLIST PROGRESS
+// =========================================================================
+function updateProgress() {
+  const boxes = document.querySelectorAll('#checklist-section input[type="checkbox"]');
+  let done = 0;
+  boxes.forEach(b => {
+    const card = b.closest(".check-item");
+    card.classList.toggle("done", b.checked);
+    if (b.checked) done++;
+  });
+  document.getElementById("progress-label").textContent = `已完成 ${done} / ${boxes.length} 项`;
+  document.getElementById("progress-fill").style.width = `${Math.round((done / boxes.length) * 100)}%`;
+}
+
+// =========================================================================
+// VOCABULARY & IRREGULAR RENDERERS
+// =========================================================================
+let activeReader = "all";
+let starOnly = false;
+function renderVocab() {
+  const grid = document.getElementById("vocab-grid");
+  const list = VOCAB.filter(v => (activeReader === "all" || v.r === activeReader) && (!starOnly || v.s === 5));
+  grid.innerHTML = list.map(v => `
+    <div class="vocab-card star${v.s}" onclick="this.classList.toggle('revealed')">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span class="vocab-word">${v.w}</span>
+        <span class="badge ${v.s === 5 ? 'badge-source' : 'badge-later'}">${v.s === 5 ? '★★★★★' : '★★★'}</span>
+      </div>
+      <div class="vocab-ipa">${v.ipa} · ${v.pos}</div>
+      <div class="vocab-cn">${v.cn}</div>
+    </div>
+  `).join("");
+}
+function filterVocab(r, btn) {
+  activeReader = r;
+  document.querySelectorAll("#vocab-section .vocab-controls .btn").forEach(b => {
+    if (!b.id) b.classList.remove("active");
+  });
+  if (btn) btn.classList.add("active");
+  renderVocab();
+}
+function toggleStarOnly() {
+  starOnly = !starOnly;
+  document.getElementById("btn-star-only").classList.toggle("active", starOnly);
+  renderVocab();
+}
+function toggleHideCn() {
+  const grid = document.getElementById("vocab-grid");
+  const on = grid.classList.toggle("hide-cn");
+  document.getElementById("btn-hide-cn").classList.toggle("active", on);
+  document.getElementById("btn-hide-cn").textContent = on ? "显示全部中文" : "遮盖中文自测";
+}
+
+function renderIrregular() {
+  document.getElementById("irregular-grid").innerHTML = IRREGULAR.map(i => `
+    <div class="irr-item ${i.trap ? 'trap' : ''}">
+      <strong><code>${i.p}</code></strong>
+      <div style="font-size:13px;color:var(--muted);margin-top:2px;">${i.cn}</div>
+    </div>
+  `).join("");
+}
+
+function renderMobileChips() {
+  document.getElementById("mobile-chips").innerHTML = Object.values(NODES).map(n =>
+    `<button class="chip-btn" onclick="selectNode('${n.id}', true)">${n.id} ${n.title}</button>`
+  ).join("");
+}
+
+// INIT
+renderMap();
+renderDetail(selectedId);
+renderVocab();
+renderIrregular();
+renderMobileChips();
+updateProgress();
+</script>
+</body>
+</html>
